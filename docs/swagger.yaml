@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: Madras API
+  version: '1.0'
+  description: |
+    Swagger definition for the `/v1/auth/eitaa` endpoint that allows clients to authenticate
+    via the Eitaa messenger payload.
+servers:
+  - url: http://localhost:9501
+    description: Local Swoole server
+  - url: http://localhost/Madras_Api
+    description: Local Apache/Nginx server
+  - url: https://api.example.com
+    description: Production server
+paths:
+  /v1/auth/eitaa:
+    post:
+      tags:
+        - Authentication
+      summary: Login with Eitaa
+      description: |
+        Accepts the raw payload that the Eitaa web app sends after a user approves the
+        login request. The payload is verified and mapped to an internal user. If the
+        user does not exist, a profile is created automatically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - eitaa_data
+              properties:
+                eitaa_data:
+                  type: string
+                  description: Raw query-string style payload returned by the Eitaa WebApp.
+            examples:
+              default:
+                value:
+                  eitaa_data: "auth_date=1764589746&device_id=1e487b3c6f58f618af44250f2cefeab3&query_id=6437797987992600&user={\"id\":13098362,\"first_name\":\"Matin\",\"last_name\":\"\",\"language_code\":\"en\",\"allows_write_to_pm\":true}&hash=df7a002361a01b088b2c417eeff6f401dee3b10462b2067988177e909c37fd6e"
+      responses:
+        '200':
+          description: Success

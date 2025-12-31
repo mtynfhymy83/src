@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    container_name: php_swoole_app
+    ports:
+      - "9501:9501"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - postgres
+    environment:
+      DB_TYPE: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: mydb
+      DB_USERNAME: myuser
+      DB_PASSWORD: mypass
+      JWT_SECRET: kvpFWQDecn
+      JWT_ALGO: HS256
+      CACHE_ENABLED: "false"
+
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
